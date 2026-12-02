@@ -1,0 +1,19 @@
+acc = (2*2) * 19 + 31;
+
+if (!easy) {
+  acc += ((27 * 28) + 29) * 30 * 14 * 32;
+}
+
+int result = 0;
+int b = 1;
+do {
+  int a = 1;
+  do {
+    if (a*b != acc)
+      result += b;
+    
+    a++
+  } while (a <= acc);
+
+  b++;
+} while (b <= acc);
