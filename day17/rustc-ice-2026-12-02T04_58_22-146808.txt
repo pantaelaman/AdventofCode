@@ -1,0 +1,36 @@
+thread 'rustc' panicked at /rustc-dev/75a3786afbc93bbddf2c0259033b63957b45ace1/compiler/rustc_codegen_cranelift/src/base.rs:532:57:
+Box<dyn Any>
+stack backtrace:
+   0:     0x7f0dd4801135 - <std[209c0108f1c48391]::backtrace::Backtrace>::create
+   1:     0x7f0dd4801085 - <std[209c0108f1c48391]::backtrace::Backtrace>::force_capture
+   2:     0x7f0dd35633b2 - std[209c0108f1c48391]::panicking::update_hook::<alloc[3f4fa990488c979f]::boxed::Box<rustc_driver_impl[8e716098614c593a]::install_ice_hook::{closure#1}>>::{closure#0}
+   3:     0x7f0dd4817542 - std[209c0108f1c48391]::panicking::panic_with_hook
+   4:     0x7f0dd439c41d - std[209c0108f1c48391]::panicking::begin_panic::<rustc_span[b235619335887fba]::macros::ExplicitBug>::{closure#0}
+   5:     0x7f0dd439a35e - std[209c0108f1c48391]::sys::backtrace::__rust_end_short_backtrace::<std[209c0108f1c48391]::panicking::begin_panic<rustc_span[b235619335887fba]::macros::ExplicitBug>::{closure#0}, !>
+   6:     0x7f0dd4399a1c - std[209c0108f1c48391]::panicking::begin_panic::<rustc_span[b235619335887fba]::macros::ExplicitBug>
+   7:     0x7f0dd0713261 - rustc_span[b235619335887fba]::macros::bug_impl
+   8:     0x7f0dbf1699ee - rustc_codegen_cranelift[afd147eca382eafd]::base::codegen_fn_body
+   9:     0x7f0dbf1360e9 - rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::codegen_cgu
+  10:     0x7f0dbf7702ab - rustc_middle[eac08f7d2e4ac677]::ty::context::tls::with_context::<rustc_middle[eac08f7d2e4ac677]::dep_graph::with_deps<<rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotDriver as rustc_codegen_ssa[8658daf9822d4317]::traits::backend::ExtraBackendMethods>::compile_codegen_unit::{closure#0}, rustc_codegen_ssa[8658daf9822d4317]::ModuleCodegen<rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotModule>>::{closure#0}, rustc_codegen_ssa[8658daf9822d4317]::ModuleCodegen<rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotModule>>::{closure#0}
+  11:     0x7f0dbf27bdd8 - <rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotDriver as rustc_codegen_ssa[8658daf9822d4317]::traits::backend::ExtraBackendMethods>::compile_codegen_unit
+  12:     0x7f0dbf76d3cd - rustc_thread_pool[2b7c29429cea830e]::scope::scope::<rustc_data_structures[5a23d8c48b86d751]::sync::parallel::par_slice_mut<(core[19d2d917db131889]::option::Option<(usize, &rustc_codegen_ssa[8658daf9822d4317]::assert_module_sources::CguReuse)>, core[19d2d917db131889]::option::Option<(usize, rustc_data_structures[5a23d8c48b86d751]::marker::IntoDynSyncSend<(rustc_codegen_ssa[8658daf9822d4317]::ModuleCodegen<rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotModule>, u64)>)>), rustc_data_structures[5a23d8c48b86d751]::sync::parallel::par_map<(usize, &rustc_codegen_ssa[8658daf9822d4317]::assert_module_sources::CguReuse), alloc[3f4fa990488c979f]::vec::Vec<(usize, &rustc_codegen_ssa[8658daf9822d4317]::assert_module_sources::CguReuse)>, (usize, rustc_data_structures[5a23d8c48b86d751]::marker::IntoDynSyncSend<(rustc_codegen_ssa[8658daf9822d4317]::ModuleCodegen<rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotModule>, u64)>), std[209c0108f1c48391]::collections::hash::map::HashMap<usize, rustc_data_structures[5a23d8c48b86d751]::marker::IntoDynSyncSend<(rustc_codegen_ssa[8658daf9822d4317]::ModuleCodegen<rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotModule>, u64)>, rustc_hash[b8cbe1a7e2dded66]::FxBuildHasher>, rustc_codegen_ssa[8658daf9822d4317]::base::codegen_crate<rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotDriver, rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotModule>::{closure#5}::{closure#1}>::{closure#0}::{closure#1}>::{closure#1}, ()>::{closure#0}
+  13:     0x7f0dbf27a33a - rustc_codegen_ssa[8658daf9822d4317]::base::codegen_crate::<rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotDriver, rustc_codegen_cranelift[afd147eca382eafd]::driver::aot::AotModule>
+  14:     0x7f0dbf27668f - <rustc_codegen_cranelift[afd147eca382eafd]::CraneliftCodegenBackend as rustc_codegen_ssa[8658daf9822d4317]::traits::backend::CodegenBackend>::codegen_crate
+  15:     0x7f0dd61ae467 - <rustc_interface[a6ac12f97c4a78ae]::queries::Linker>::codegen_and_build_linker
+  16:     0x7f0dd61a8fa2 - rustc_interface[a6ac12f97c4a78ae]::interface::run_compiler::<(), rustc_driver_impl[8e716098614c593a]::compiler_entrypoint::{closure#0}>::{closure#2}
+  17:     0x7f0dd66b5b7e - <rustc_thread_pool[2b7c29429cea830e]::job::StackJob<rustc_thread_pool[2b7c29429cea830e]::latch::LatchRef<rustc_thread_pool[2b7c29429cea830e]::latch::LockLatch>, <rustc_thread_pool[2b7c29429cea830e]::registry::Registry>::in_worker_cold<<rustc_thread_pool[2b7c29429cea830e]::thread_pool::ThreadPool>::install<rustc_interface[a6ac12f97c4a78ae]::util::run_in_thread_pool_with_globals<rustc_interface[a6ac12f97c4a78ae]::interface::run_compiler<(), rustc_driver_impl[8e716098614c593a]::compiler_entrypoint::{closure#0}>::{closure#2}, ()>::{closure#6}::{closure#0}::{closure#1}::{closure#0}, ()>::{closure#0}, ()>::{closure#0}::{closure#0}, ()> as rustc_thread_pool[2b7c29429cea830e]::job::Job>::execute
+  18:     0x7f0dd66b633e - <rustc_thread_pool[2b7c29429cea830e]::registry::WorkerThread>::wait_or_steal_until_cold
+  19:     0x7f0dd66b72a1 - <rustc_thread_pool[2b7c29429cea830e]::registry::ThreadBuilder>::run
+  20:     0x7f0dd66b70ec - std[209c0108f1c48391]::sys::backtrace::__rust_begin_short_backtrace::<<rustc_thread_pool[2b7c29429cea830e]::ThreadPoolBuilder>::build_scoped<rustc_interface[a6ac12f97c4a78ae]::util::run_in_thread_pool_with_globals<rustc_interface[a6ac12f97c4a78ae]::interface::run_compiler<(), rustc_driver_impl[8e716098614c593a]::compiler_entrypoint::{closure#0}>::{closure#2}, ()>::{closure#6}::{closure#0}::{closure#0}, rustc_interface[a6ac12f97c4a78ae]::util::run_in_thread_pool_with_globals<rustc_interface[a6ac12f97c4a78ae]::interface::run_compiler<(), rustc_driver_impl[8e716098614c593a]::compiler_entrypoint::{closure#0}>::{closure#2}, ()>::{closure#6}::{closure#0}::{closure#1}, ()>::{closure#0}::{closure#0}::{closure#0}, ()>
+  21:     0x7f0dd66b6f7a - <std[209c0108f1c48391]::thread::lifecycle::spawn_unchecked<<rustc_thread_pool[2b7c29429cea830e]::ThreadPoolBuilder>::build_scoped<rustc_interface[a6ac12f97c4a78ae]::util::run_in_thread_pool_with_globals<rustc_interface[a6ac12f97c4a78ae]::interface::run_compiler<(), rustc_driver_impl[8e716098614c593a]::compiler_entrypoint::{closure#0}>::{closure#2}, ()>::{closure#6}::{closure#0}::{closure#0}, rustc_interface[a6ac12f97c4a78ae]::util::run_in_thread_pool_with_globals<rustc_interface[a6ac12f97c4a78ae]::interface::run_compiler<(), rustc_driver_impl[8e716098614c593a]::compiler_entrypoint::{closure#0}>::{closure#2}, ()>::{closure#6}::{closure#0}::{closure#1}, ()>::{closure#0}::{closure#0}::{closure#0}, ()>::{closure#1} as core[19d2d917db131889]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  22:     0x7f0dd61e3e69 - <std[209c0108f1c48391]::sys::thread::unix::Thread>::new::thread_start
+  23:     0x7f0dcf0980a2 - <unknown>
+  24:     0x7f0dcf12080c - <unknown>
+  25:                0x0 - <unknown>
+
+
+rustc version: 1.102.0-nightly (75a3786af 2026-11-30)
+platform: x86_64-unknown-linux-gnu
+
+query stack during panic:
+end of query stack
