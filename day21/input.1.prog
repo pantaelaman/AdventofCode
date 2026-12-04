@@ -1,0 +1,43 @@
+// [sw, c, b, a, rip, d]
+a = 123;
+
+start:
+a = a & 456;
+if a != 72 {
+  goto start;
+}
+
+a = sw
+
+ogroup:
+b = a | 0x10000
+a = 1099159
+
+group:
+c = b & 0xff
+a += c
+a = a & 0xffffff
+a *= 65899
+a = a & 0xffffff
+
+if 256 > b {
+  if (a == sw) {
+    halt;
+  } else {
+    goto ogroup;    
+  }
+} else {
+  c = sw
+  loop {
+    d = c + 1
+    d *= 0x100
+
+    if (d > b) {
+      b = c;
+      goto group;
+    }
+
+    c++;
+  }
+}
+

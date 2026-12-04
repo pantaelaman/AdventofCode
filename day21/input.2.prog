@@ -1,0 +1,23 @@
+do {
+  let mut bound = input | 0x10000;
+  let mut acc = 0x10c597;
+
+  loop {
+    acc = (acc + bound & 0xff) * 0x1016b; 
+    acc &= 0xffffff; // % 0x1000000
+
+    if 256 > bound {
+      break;
+    }
+
+    let under = input;
+    loop {
+      d = (under + 1) * 0x100;
+      if (d > bound) {
+        bound = under;
+        break;
+      }
+      under++;
+    }
+  }
+} while (acc != input);
