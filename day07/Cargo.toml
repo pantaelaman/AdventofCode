@@ -1,0 +1,14 @@
+[package]
+name = "day07"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+itertools = "0.15.0"
+pathfinding = "4.12.0"
+regex = "1.11.1"
+num-traits = "0.2.19"
+aocutil = { git = "https://github.com/pantaelaman/AdventofCode.git", branch = "rslib" }
+ndarray = "0.17.2"
+z3 = "0.25.0"
+# aocutil = { path = "../../aocrslib" }
